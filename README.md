@@ -1,5 +1,14 @@
 # ForgeOS: Automatic AI Distro Builder
 
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.110-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-000000?logo=ollama&logoColor=white)](https://ollama.com)
+[![WSL2](https://img.shields.io/badge/WSL2-Windows-0078D4?logo=windows&logoColor=white)](https://learn.microsoft.com/en-us/windows/wsl/)
+[![Debian](https://img.shields.io/badge/Debian-Bookworm-A81D33?logo=debian&logoColor=white)](https://debian.org)
+[![Ubuntu](https://img.shields.io/badge/Ubuntu-Noble-E95420?logo=ubuntu&logoColor=white)](https://ubuntu.com)
+[![License](https://img.shields.io/badge/License-MIT-green?logo=opensourceinitiative&logoColor=white)](LICENSE)
+[![Made with AI](https://img.shields.io/badge/Made%20with-AI%20%F0%9F%A4%96-blueviolet)]()
+
 ForgeOS is a premium, modern tool that leverages local LLM models (via **Ollama**) to design, bootstrap, and configure custom Linux distributions (Debian and Ubuntu) and register them directly into **Windows Subsystem for Linux (WSL)** with a single click.
 
 With ForgeOS, you can simply type what kind of Linux distribution you want (e.g., *"A lightweight developer environment for Python and Rust with Neovim, tmux, and Zsh"*), review the AI-designed blueprint (packages, configurations, setup commands), and watch in real-time as it bootstraps, builds, and imports your custom OS.
