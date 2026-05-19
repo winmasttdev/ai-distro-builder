@@ -10,18 +10,18 @@ With ForgeOS, you can simply type what kind of Linux distribution you want (e.g.
 
 ```mermaid
 graph TD
-    A[Web Frontend UI] -- 1. Prompt & Model --> B[FastAPI Backend]
-    B -- 2. Structured Chat API --> C[Local Ollama]
-    C -- 3. JSON OS Blueprint --> B
-    B -- 4. Render Blueprint --> A
-    A -- 5. Trigger Build --> B
-    B -- 6. Generate Build Script --> D[WSL Ubuntu Host]
-    D -- 7. debootstrap & chroot --> E[Custom RootFS]
-    E -- 8. Compress tar.gz --> B
-    B -- 9. Stream Logs (SSE) --> A
-    A -- 10. Register Distro --> B
-    B -- 11. wsl --import --> F[WSL Distro Registry]
-    A -- 12. Click Launch --> G[Spawn Terminal Console]
+    A[Web Frontend UI] -->|1. Prompt & Model| B[FastAPI Backend]
+    B -->|2. Structured Chat API| C[Local Ollama]
+    C -->|3. JSON OS Blueprint| B
+    B -->|4. Render Blueprint| A
+    A -->|5. Trigger Build| B
+    B -->|6. Generate Build Script| D[WSL Ubuntu Host]
+    D -->|7. debootstrap & chroot| E[Custom RootFS]
+    E -->|8. Compress tar.gz| B
+    B -->|9. Stream Logs SSE| A
+    A -->|10. Register Distro| B
+    B -->|11. wsl --import| F[WSL Distro Registry]
+    A -->|12. Click Launch| G[Spawn Terminal Console]
 ```
 
 1. **AI Design**: The frontend queries local Ollama models (e.g., `qwen3-coder`, `llama3`, or `deepseek-r1`) to generate a clean, validated JSON config containing packages, custom configuration files, setup commands, and user credentials.
