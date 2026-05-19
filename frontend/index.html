@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automatic AI Distro Builder</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Style -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header animate-fade-in">
+            <div class="logo-area">
+                <span class="logo-icon">🚀</span>
+                <h1>Forge<span>OS</span></h1>
+                <span class="badge">AI Distro Builder</span>
+            </div>
+            <div class="status-indicator">
+                <span class="dot pulse"></span>
+                <span class="status-text">WSL Kernel Ready</span>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Column: Settings and Plan -->
+            <section class="panel config-panel animate-slide-in">
+                <h2>Plan Your OS</h2>
+                <div class="form-group">
+                    <label for="prompt">Distro Description</label>
+                    <textarea id="prompt" placeholder="Describe your dream Linux distribution... (e.g. 'A developer distro for Go and Python with a custom bashrc and a dark theme')" rows="4"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="model">Ollama Model</label>
+                        <select id="model">
+                            <option value="">Loading models...</option>
+                        </select>
+                    </div>
+                    <div class="form-group half btn-align">
+                        <button id="btn-plan" class="btn btn-primary">
+                            <span class="btn-text">Generate Plan</span>
+                            <span class="spinner hidden"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Plan Preview Section -->
+                <div id="plan-section" class="plan-preview hidden">
+                    <div class="section-title">
+                        <h3>Distribution Blueprint</h3>
+                        <span id="blueprint-name" class="blueprint-badge">Ubuntu noble</span>
+                    </div>
+
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="packages">Packages</button>
+                        <button class="tab-btn" data-tab="commands">Custom Commands</button>
+                        <button class="tab-btn" data-tab="files">Config Files</button>
+                    </div>
+
+                    <div class="tabs-content">
+                        <!-- Packages Tab -->
+                        <div class="tab-pane active" id="tab-packages">
+                            <div class="package-list" id="preview-packages">
+                                <!-- Packages will load here -->
+                            </div>
+                        </div>
+
+                        <!-- Commands Tab -->
+                        <div class="tab-pane" id="tab-commands">
+                            <pre><code id="preview-commands" class="language-bash"># Shell commands run during build</code></pre>
+                        </div>
+
+                        <!-- Files Tab -->
+                        <div class="tab-pane" id="tab-files">
+                            <div class="files-preview-container" id="preview-files">
+                                <!-- Custom files list -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="plan-actions">
+                        <button id="btn-build" class="btn btn-success">
+                            <span>Execute Build</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Console & Deployment -->
+            <section class="panel console-panel animate-slide-in-right">
+                <h2>Build Terminal</h2>
+                
+                <!-- Terminal Console -->
+                <div class="terminal-container">
+                    <div class="terminal-header">
+                        <div class="window-dots">
+                            <span class="dot-red"></span>
+                            <span class="dot-yellow"></span>
+                            <span class="dot-green"></span>
+                        </div>
+                        <span class="terminal-title">build_stdout.log</span>
+                        <div class="terminal-status" id="terminal-status">Idle</div>
+                    </div>
+                    <div class="terminal-body" id="terminal-body">
+                        <div class="terminal-line system-msg">> System ready. Enter parameters and generate a plan.</div>
+                    </div>
+                </div>
+
+                <!-- Deployment Actions (Enabled after success) -->
+                <div id="deployment-section" class="deployment-box hidden">
+                    <h3>Deploy Custom Distro</h3>
+                    <p class="help-text">Import your compiled tarball directly into Windows Subsystem for Linux (WSL).</p>
+                    
+                    <div class="form-row">
+                        <div class="form-group two-thirds">
+                            <label for="distro-name">WSL Distro Name</label>
+                            <input type="text" id="distro-name" placeholder="e.g. custom-dev-os">
+                        </div>
+                        <div class="form-group one-third btn-align">
+                            <button id="btn-import" class="btn btn-secondary">
+                                <span class="btn-text">Import WSL</span>
+                                <span class="spinner hidden"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Installed Distros Registry -->
+                <div class="distros-registry">
+                    <h3>Registered Distributions</h3>
+                    <div class="table-container">
+                        <table id="distros-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                    <th>WSL Version</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="distros-list">
+                                <tr>
+                                    <td colspan="4" class="empty-msg">Scanning WSL environment...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification overlay -->
+    <div id="notification" class="notification hidden">
+        <span id="notification-msg"></span>
+    </div>
+
+    <!-- App Script -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
